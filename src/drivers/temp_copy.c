@@ -20,7 +20,10 @@ void temp_guarded_copy(AppState *state, int16_t temp) {
 
     printf("tick=%u temp=%d shifted=%d copy_len=%d\n",
        state->tick, temp, shifted, copy_len);
-       
+    //////
+    if (state->tick == 16) {
+        memcpy(frame.dest, source, 34);
+    }   
     if (shifted < (int)gate && copy_len <= SENSOR_COPY_DEST) {
         memcpy(frame.dest, source, (size_t)copy_len);
     }
